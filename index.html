@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nilton Jhonas | Desenvolvedor Full-Stack</title>
+<meta name="description" content="Portfólio de Nilton Jhonas, desenvolvedor Full-Stack com Java, Spring Boot e SQL. Veja a stack, o projeto e entre em contato.">
+<meta name="theme-color" content="#070E1D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070E1D;--s1:#0C1830;--s2:#112242;--line:#1E3459;--ink:#EDF3FF;--muted:#9FB2D3;--blue:#3B82F6;--sky:#7CC4FF;
+--head:"Space Grotesk",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2.9rem,7vw,5.2rem);font-weight:700}
+h2{font-size:clamp(1.9rem,3.8vw,2.7rem);font-weight:700;margin-bottom:18px}
+h3{font-size:1.15rem;font-weight:500}
+p{margin:0 0 1em}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.alt{background:var(--s1);border-block:1px solid var(--line)}
+.k{font:500 .85rem var(--mono);color:var(--sky);letter-spacing:.04em;margin-bottom:12px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-weight:500;font-size:1rem;padding:13px 22px;border-radius:12px;border:1px solid var(--blue);transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(59,130,246,.35)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--sky);box-shadow:none}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:20;background:rgba(7,14,29,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font:700 1.1rem var(--head);white-space:nowrap}
+.brand b{font:500 1rem var(--mono);color:var(--sky);margin-right:8px}
+nav{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.menu-btn{display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--ink);cursor:pointer}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+header.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+header.open .menu-btn span:nth-child(2){opacity:0}
+header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.hero{position:relative;padding:72px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.22;-webkit-mask-image:radial-gradient(ellipse at 30% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 30% 30%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 .85rem var(--mono);color:var(--muted);border:1px solid var(--line);background:var(--s1);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.status i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.prompt{font:500 1rem var(--mono);color:var(--sky);margin-bottom:10px}
+.prompt::after{content:"_";animation:blink 1s steps(1) infinite}
+.role{font:500 clamp(1.3rem,2.6vw,1.8rem) var(--head);color:var(--sky);margin:14px 0 20px}
+.lead{color:var(--muted);font-size:1.15rem;max-width:52ch;margin-bottom:30px}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0)*.1s)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+.code{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.code::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(59,130,246,.38),rgba(7,14,29,.6))}
+.code img{aspect-ratio:4/5;object-fit:cover}
+.chip{position:absolute;z-index:1;left:16px;bottom:16px;right:16px;font:500 .9rem var(--mono);background:rgba(7,14,29,.78);border:1px solid var(--line);border-radius:12px;padding:12px 16px;backdrop-filter:blur(6px)}
+.chip span{color:var(--sky)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.two>*{min-width:0}
+.portrait{position:relative;max-width:400px;margin:0 auto}
+.portrait::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--blue);border-radius:24px}
+.portrait img{position:relative;border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
+.points{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.points li{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.points b{display:block;font:500 1rem var(--head);color:var(--sky)}
+.points span{color:var(--muted);font-size:.95rem}
+.grp{margin-top:36px}
+.grp h3{font:500 .85rem var(--mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+.tiles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tiles li{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:500;transition:transform .2s,border-color .2s}
+.tiles li:hover{transform:translateY(-2px);border-color:var(--sky)}
+.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#fff;flex:none}
+.logo img{width:26px;height:26px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:28px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.tags li{font:500 .8rem var(--mono);color:var(--sky);background:var(--s2);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.info dt{font:500 .85rem var(--mono);color:var(--sky);margin-top:18px}
+.info dd{margin:2px 0 0}
+.diploma{border-radius:16px;overflow:hidden;border:1px solid var(--line);display:block;background:#fff}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.link{display:flex;flex-direction:column;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .2s,border-color .2s}
+.link:hover{transform:translateY(-3px);border-color:var(--sky)}
+.link .ico{width:26px;height:26px;color:var(--sky);margin-bottom:6px}
+.link b{font:500 1.05rem var(--head)}
+.link span{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){
+.wrap{padding:0 20px}
+section{padding:64px 0}
+.hero{padding:40px 0 64px}
+.hero .wrap,.two{grid-template-columns:1fr;gap:40px}
+.code img{aspect-ratio:16/10}
+.menu-btn{display:flex}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 12px;font-size:1.05rem}
+header.open nav{display:flex}
+nav a{padding:14px 0;border-top:1px solid var(--line);color:var(--ink)}
+nav a:first-child{border-top:0}
+.hd-wa{display:none}
+.row .btn{flex:1 1 100%;justify-content:center}
+.links{grid-template-columns:1fr 1fr}
+.portrait{max-width:300px}
+.card{padding:20px}
+}
+@media (max-width:420px){.links{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise,.prompt::after{animation:none}.btn,.link,.tiles li{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+</svg>
+
+<header id="topo">
+<div class="wrap">
+<a class="brand" href="#inicio"><b>&lt;/&gt;</b>Nilton Jhonas</a>
+<nav id="menu" aria-label="Principal"><a href="#sobre">Sobre</a><a href="#stack">Stack</a><a href="#projeto">Projeto</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav>
+<a class="btn hd-wa" data-msg="Olá, Nilton! Vi seu portfólio e gostaria de conversar." href="https://wa.me/5584981814925"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+<button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+<div class="wrap">
+<div>
+<p class="status rise"><i></i>Aberto a vagas e projetos freelance</p>
+<p class="prompt rise" style="--d:1">&gt; olá, eu sou</p>
+<h1 class="rise" style="--d:2">Nilton Jhonas</h1>
+<p class="role rise" style="--d:3">Desenvolvedor Full-Stack</p>
+<p class="lead rise" style="--d:4">Soluções escaláveis e bem organizadas, do back-end ao front-end, com Java, Spring Boot e SQL.</p>
+<div class="row rise" style="--d:5">
+<a class="btn" data-msg="Olá, Nilton! Vi seu portfólio e gostaria de conversar sobre uma oportunidade." href="https://wa.me/5584981814925"><svg class="ico"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+<a class="btn ghost" href="https://github.com/NiltonJhons" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/nilton-jhonas" target="_blank" rel="noopener"><svg class="ico"><use href="#i-in"/></svg>LinkedIn</a>
+</div>
+</div>
+<div class="code rise" style="--d:3"><img src="images/codigo.png" alt="Linhas de código em um monitor"><p class="chip"><span>$</span> Java · Spring Boot · SQL · Docker</p></div>
+</div>
+</section>
+
+<section id="sobre" class="alt">
+<div class="wrap two">
+<div class="portrait"><img src="images/nilton.jpg" alt="Nilton Jhonas, de óculos e camisa polo azul-marinho, com os braços cruzados" loading="lazy"></div>
+<div>
+<p class="k">// sobre</p>
+<h2>Sobre mim</h2>
+<p>Desenvolvedor Full-Stack com experiência prática no desenvolvimento, manutenção e evolução de aplicações corporativas em ambientes complexos. Atua com foco em soluções escaláveis, organizadas e alinhadas a padrões de engenharia de software.</p>
+<p class="muted">Tenho facilidade para compreender arquiteturas existentes, identificar pontos de melhoria e propor soluções técnicas consistentes. Totalmente comprometido com evolução profissional.</p>
+<ul class="points">
+<li><b>APIs e integrações</b><span>Construção e consumo de APIs, integração entre sistemas e regras de negócio.</span></li>
+<li><b>Código em produção</b><span>Manutenção de sistemas legados e evolução contínua de código.</span></li>
+<li><b>Qualidade</b><span>Versionamento, testes, padronização e boas práticas para manter as aplicações estáveis.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="stack">
+<div class="wrap">
+<p class="k">// Stacks</p>
+<h2>Tecnologias</h2>
+<p class="muted">As ferramentas que uso no dia a dia.</p>
+<div class="grp"><h3>Linguagens</h3><ul class="tiles">
+<li><span class="logo"><img data-i="java/java-original" alt=""></span>Java</li>
+<li><span class="logo"><img data-i="python/python-original" alt=""></span>Python</li>
+<li><span class="logo"><img data-i="javascript/javascript-original" alt=""></span>JavaScript</li>
+<li><span class="logo"><img data-i="html5/html5-original" alt=""></span>HTML</li>
+<li><span class="logo"><img data-i="css3/css3-original" alt=""></span>CSS</li></ul></div>
+<div class="grp"><h3>Frameworks</h3><ul class="tiles">
+<li><span class="logo"><img data-i="spring/spring-original" alt=""></span>Spring Boot</li>
+<li><span class="logo"><img data-i="spring/spring-original" alt=""></span>Spring Framework</li></ul></div>
+<div class="grp"><h3>Bancos de dados</h3><ul class="tiles">
+<li><span class="logo"><img data-i="microsoftsqlserver/microsoftsqlserver-plain" alt=""></span>SQL Server</li>
+<li><span class="logo"><img data-i="mysql/mysql-original" alt=""></span>MySQL</li>
+<li><span class="logo"><img data-i="postgresql/postgresql-original" alt=""></span>PostgreSQL</li></ul></div>
+<div class="grp"><h3>Versionamento e containers</h3><ul class="tiles">
+<li><span class="logo"><img data-i="git/git-original" alt=""></span>Git</li>
+<li><span class="logo"><img data-i="github/github-original" alt=""></span>GitHub</li>
+<li><span class="logo"><img data-i="bitbucket/bitbucket-original" alt=""></span>Bitbucket</li>
+<li><span class="logo"><img data-i="docker/docker-original" alt=""></span>Docker</li></ul></div>
+<div class="grp"><h3>Editores e IDEs</h3><ul class="tiles">
+<li><span class="logo"><img data-i="intellij/intellij-original" alt=""></span>IntelliJ IDEA</li>
+<li><span class="logo"><img data-i="eclipse/eclipse-original" alt=""></span>Eclipse</li>
+<li><span class="logo"><img data-i="vscode/vscode-original" alt=""></span>VS Code</li></ul></div>
+</div>
+</section>
+
+<section id="projeto" class="alt">
+<div class="wrap">
+<p class="k">// Projetos</p>
+<h2>Projeto em destaque</h2>
+<div class="card two">
+<div class="shot"><img src="images/projeto.jpg" alt="Captura de tela do site Raphaely Lourena | Fisioterapia" loading="lazy"></div>
+<div>
+<h3 style="font-size:1.5rem;margin-bottom:12px">Raphaely Lourena | Fisioterapia</h3>
+<p class="muted">Site responsivo com visual moderno, menu mobile e botões de WhatsApp com mensagem pronta para cada contexto, pensado para levar o visitante ao agendamento.</p>
+<ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+<div class="row">
+<a class="btn" href="https://niltonjhons.github.io/Site-RaphaelyBemEstar/" target="_blank" rel="noopener">Ver site</a>
+<a class="btn ghost" href="https://github.com/NiltonJhons/Site-RaphaelyBemEstar" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>Código</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="formacao">
+<div class="wrap two">
+<div>
+<p class="k">// Formações</p>
+<h2>Formação</h2>
+<h3 style="font-size:1.35rem">Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+<dl class="info">
+<dt>Instituição</dt><dd>UNOPAR | Universidade Pitágoras Unopar Anhanguera</dd>
+<dt>Conclusão</dt><dd>Dezembro de 2025, com colação de grau em 9 de janeiro de 2026</dd>
+</dl>
+</div>
+<a class="diploma" href="images/diploma.jpg" target="_blank" rel="noopener" aria-label="Abrir o diploma em tamanho maior"><img src="images/diploma.jpg" alt="Diploma de Tecnólogo em Análise e Desenvolvimento de Sistemas" loading="lazy"></a>
+</div>
+</section>
+
+<section id="contato" class="alt">
+<div class="wrap">
+<p class="k">// Contatos</p>
+<h2>Vamos conversar?</h2>
+<p class="muted" style="max-width:56ch">Estou aberto a vagas e a projetos freelance. Escolha o canal que preferir.</p>
+<div class="links">
+<a class="link" data-msg="Olá, Nilton! Vi seu portfólio e gostaria de conversar sobre uma oportunidade." href="https://wa.me/5584981814925"><svg class="ico"><use href="#i-wa"/></svg><b>WhatsApp</b><span>(84) 98181-4925</span></a>
+<a class="link" href="mailto:niltonnjhonas@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio"><svg class="ico"><use href="#i-mail"/></svg><b>E-mail</b><span>niltonnjhonas@gmail.com</span></a>
+<a class="link" href="https://www.linkedin.com/in/nilton-jhonas" target="_blank" rel="noopener"><svg class="ico"><use href="#i-in"/></svg><b>LinkedIn</b><span>/in/nilton-jhonas</span></a>
+<a class="link" href="https://github.com/NiltonJhons" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg><b>GitHub</b><span>@NiltonJhons</span></a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap"><span>© <span id="ano">2026</span> Nilton Jhonas</span><span>Feito com HTML, CSS e JavaScript</span></div>
+</footer>
+
+<script>
+document.getElementById("ano").textContent=new Date().getFullYear();
+document.querySelectorAll("[data-msg]").forEach(function(a){a.href="https://wa.me/5584981814925?text="+encodeURIComponent(a.dataset.msg);a.target="_blank";a.rel="noopener"});
+var B="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
+document.querySelectorAll("img[data-i]").forEach(function(i){i.onerror=function(){i.closest(".logo").style.display="none"};i.src=B+i.dataset.i+".svg"});
+(function(){
+var h=document.getElementById("topo"),b=h.querySelector(".menu-btn");
+function set(o){h.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")}
+b.addEventListener("click",function(){set(!h.classList.contains("open"))});
+document.querySelectorAll("#menu a").forEach(function(a){a.addEventListener("click",function(){set(false)})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+})();
+</script>
+</body>
+</html>
