@@ -128,6 +128,7 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 
 /* SEÇÃO 4: PROJETO */
 .card{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:28px}
+.card+.card{margin-top:28px}
 .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
 .tags li{font:500 .8rem var(--mono);color:var(--sky);background:var(--s2);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
@@ -291,7 +292,7 @@ nav a:first-child{border-top:0}
 <section id="projeto" class="alt">
 <div class="wrap">
 <p class="k" data-i18n="projeto-label">// Projetos</p>
-<h2 data-i18n="projeto-title">Projeto em destaque</h2>
+<h2 data-i18n="projeto-title">Projetos em destaque</h2>
 <div class="card two">
 <div class="shot"><img src="images/projetoSiteFisioterapia.png" alt="Captura de tela do site RaphaelyLourenaFisioterapia" data-i18n-alt="projeto-img-alt" loading="lazy"></div>
 <div>
@@ -301,6 +302,18 @@ nav a:first-child{border-top:0}
 <div class="row">
 <a class="btn" href="https://niltonjhons.github.io/Site-RaphaelyBemEstar/" target="_blank" rel="noopener" data-i18n="projeto-ver">Ver site</a>
 <a class="btn ghost" href="https://github.com/NiltonJhons/Site-RaphaelyBemEstar" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg><span data-i18n="projeto-codigo">Código</span></a>
+</div>
+</div>
+</div>
+<div class="card two">
+<div class="shot"><img src="images/projetoSiteAvance.png" alt="Captura de tela do site Moniza Cavalcante | Avance APH e Treinamentos" data-i18n-alt="projeto2-img-alt" loading="lazy"></div>
+<div>
+<h3 style="font-size:1.5rem;margin-bottom:12px"><span data-i18n="projeto2-name">Moniza Cavalcante | Avance APH e Treinamentos</span></h3>
+<p class="muted" data-i18n="projeto2-desc">Site de portfólio profissional de enfermagem com visual moderno, versão em português e inglês, modo claro e escuro e botões de inscrição, pensado para apresentar cursos e levar o visitante à inscrição.</p>
+<ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Firebase</li><li>GitHub Pages</li></ul>
+<div class="row">
+<a class="btn" href="https://monizacavalcante.github.io/AvanceAPH/" target="_blank" rel="noopener" data-i18n="projeto-ver">Ver site</a>
+<a class="btn ghost" href="https://github.com/MonizaCavalcante/AvanceAPH" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg><span data-i18n="projeto-codigo">Código</span></a>
 </div>
 </div>
 </div>
@@ -357,7 +370,7 @@ var I18N={
     "meta-desc":"Portfólio de Nilton Jhonas, desenvolvedor Full-Stack com Java, Spring Boot e SQL. Veja a stack, o projeto e entre em contato.",
     "nav-sobre":"Sobre",
     "nav-stack":"Stack",
-    "nav-projeto":"Projeto",
+    "nav-projeto":"Projetos",
     "nav-formacao":"Formação",
     "nav-contato":"Contato",
     "status-text":"Aberto a vagas e projetos freelance",
@@ -386,8 +399,11 @@ var I18N={
     "stack-vc":"Versionamento e containers",
     "stack-ides":"Editores e IDEs",
     "projeto-label":"// Projetos",
-    "projeto-title":"Projeto em destaque",
+    "projeto-title":"Projetos em destaque",
     "projeto-img-alt":"Captura de tela do site Raphaely Lourena Fisioterapia",
+    "projeto2-img-alt":"Captura de tela do site Moniza Cavalcante | Avance APH e Treinamentos",
+    "projeto2-name":"Moniza Cavalcante | Avance APH e Treinamentos",
+    "projeto2-desc":"Site de portfólio profissional de enfermagem com visual moderno, versão em português e inglês, modo claro e escuro e botões de inscrição, pensado para apresentar cursos e levar o visitante à inscrição.",
     "projeto-name":"Raphaely Lourena | Fisioterapia",
     "projeto-desc":"Site responsivo com visual moderno, menu mobile e botões de WhatsApp com mensagem pronta para cada contexto, pensado para levar o visitante ao agendamento.",
     "projeto-ver":"Ver site",
@@ -427,7 +443,7 @@ var I18N={
     "meta-desc":"Portfolio of Nilton Jhonas, Full-Stack Developer with Java, Spring Boot and SQL. See the stack, the project and get in touch.",
     "nav-sobre":"About",
     "nav-stack":"Stack",
-    "nav-projeto":"Project",
+    "nav-projeto":"Projects",
     "nav-formacao":"Education",
     "nav-contato":"Contact",
     "status-text":"Open to job opportunities and freelance projects",
@@ -456,8 +472,11 @@ var I18N={
     "stack-vc":"Version control and containers",
     "stack-ides":"Editors and IDEs",
     "projeto-label":"// Projects",
-    "projeto-title":"Featured project",
+    "projeto-title":"Featured projects",
     "projeto-img-alt":"Screenshot of Raphaely Lourena Physiotherapy website",
+    "projeto2-img-alt":"Screenshot of the Moniza Cavalcante | Avance APH e Treinamentos website",
+    "projeto2-name":"Moniza Cavalcante | Avance APH e Treinamentos",
+    "projeto2-desc":"Professional nursing portfolio website with a modern design, available in Portuguese and English, featuring light and dark modes and registration buttons, designed to showcase courses and guide visitors through the registration process.",
     "projeto-name":"Raphaely Lourena | Physiotherapy",
     "projeto-desc":"Responsive website with a modern look, a mobile menu and WhatsApp buttons with a ready-made message for each context, designed to lead visitors to book an appointment.",
     "projeto-ver":"View site",
