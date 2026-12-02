@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<!-- Script anti-flash: executa antes do CSS para evitar piscar de tema/idioma errado -->
+
 <script>
 (function(){
   // Tema
@@ -27,18 +27,18 @@
 </script>
 <style>
 
-/* VARIÁVEIS (cores e fontes) */
+/* Variáveis (cores e fontes)*/
 :root{--bg:#070E1D;--s1:#0C1830;--s2:#112242;--line:#1E3459;--ink:#EDF3FF;--muted:#9FB2D3;--blue:#3B82F6;--sky:#7CC4FF;
 --header-bg:rgba(7,14,29,.88);--chip-bg:rgba(7,14,29,.78);--code-overlay:rgba(7,14,29,.6);
 --head:"Space Grotesk",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
 
-/* TEMA CLARO */
+/* Tema claro */
 [data-theme="light"]{
   --bg:#F5F8FF;--s1:#FFFFFF;--s2:#EAF1FF;--line:#D3DEF2;--ink:#0B1730;--muted:#4A5E80;--blue:#2563EB;--sky:#1A5FC0;
   --header-bg:rgba(245,248,255,.88);--chip-bg:rgba(255,255,255,.85);--code-overlay:rgba(245,248,255,.35);
   color-scheme:light}
 
-/* BASE (reset, tipografia e layout geral) */
+/* Base (reset, tipografia e layout geral) */
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--body);overflow-x:clip}
@@ -56,7 +56,7 @@ section{padding:96px 0}
 .k{font:500 .85rem var(--mono);color:var(--sky);letter-spacing:.04em;margin-bottom:12px}
 .muted{color:var(--muted)}
 
-/* BOTÕES E ÍCONES */
+/* Botões e ícones */
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-weight:500;font-size:1rem;padding:13px 22px;border-radius:12px;border:1px solid var(--blue);transition:transform .2s,box-shadow .2s,border-color .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(59,130,246,.35)}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
@@ -64,7 +64,7 @@ section{padding:96px 0}
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 
-/* CABEÇALHO E MENU */
+/* Cabeçalho e Menu */
 header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{font:700 1.1rem var(--head);white-space:nowrap}
@@ -77,7 +77,7 @@ header.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 header.open .menu-btn span:nth-child(2){opacity:0}
 header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-/* BOTÕES DO HEADER (ações) */
+/* Botões do Header (ações) */
 .hd-actions{display:flex;align-items:center;gap:12px}
 .theme-btn,.lang-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--ink);cursor:pointer}
 .theme-btn:hover,.lang-btn:hover{border-color:var(--sky)}
@@ -85,7 +85,7 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 [data-theme="light"] #theme-toggle .ico:first-child{display:none}
 .lang-btn{font:500 .85rem var(--mono)}
 
-/* SEÇÃO 1: HERO */
+/* Seção 1: HERO */
 .hero{position:relative;padding:72px 0 96px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.22;-webkit-mask-image:radial-gradient(ellipse at 30% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 30% 30%,#000 20%,transparent 75%)}
 [data-theme="light"] .hero::before{opacity:.5}
@@ -105,7 +105,7 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 .chip{position:absolute;z-index:1;left:16px;bottom:16px;right:16px;font:500 .9rem var(--mono);background:var(--chip-bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;backdrop-filter:blur(6px)}
 .chip span{color:var(--sky)}
 
-/* SEÇÃO 2: SOBRE (inclui layout de 2 colunas) */
+/* Seção 2: SOBRE (inclui layout de 2 colunas) */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .two>*{min-width:0}
 .portrait{position:relative;max-width:400px;margin:0 auto}
@@ -116,7 +116,7 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 .points b{display:block;font:500 1rem var(--head);color:var(--sky)}
 .points span{color:var(--muted);font-size:.95rem}
 
-/* SEÇÃO 3: STACK */
+/* Seção 3: STACK */
 .grp{margin-top:36px}
 .grp h3{font:500 .85rem var(--mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
 .tiles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
@@ -126,19 +126,19 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 .logo img{width:26px;height:26px}
 [data-theme="light"] .logo{border:1px solid var(--line)}
 
-/* SEÇÃO 4: PROJETO */
+/* Seção 4: PROJETO */
 .card{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:28px}
 .card+.card{margin-top:28px}
 .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
 .tags li{font:500 .8rem var(--mono);color:var(--sky);background:var(--s2);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
 
-/* SEÇÃO 5: FORMAÇÃO */
+/* Seção 5: FORMAÇÃO */
 .info dt{font:500 .85rem var(--mono);color:var(--sky);margin-top:18px}
 .info dd{margin:2px 0 0}
 .diploma{border-radius:16px;overflow:hidden;border:1px solid var(--line);display:block;background:#fff}
 
-/* SEÇÃO 6: CONTATO */
+/* Seção 6: CONTATO */
 .links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
 .link{display:flex;flex-direction:column;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .2s,border-color .2s}
 .link:hover{transform:translateY(-3px);border-color:var(--sky)}
@@ -146,11 +146,11 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 .link b{font:500 1.05rem var(--head)}
 .link span{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
 
-/* RODAPÉ */
+/* Rodapé */
 footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-/* RESPONSIVO (celular e tablet) */
+/* Responsivo (celular e tablet) */
 @media (max-width:860px){
 .wrap{padding:0 20px}
 section{padding:64px 0}
@@ -172,16 +172,16 @@ nav a:first-child{border-top:0}
 @media (max-width:420px){.links{grid-template-columns:1fr}}
 @media (max-width:380px){.brand{font-size:1rem}.brand b{display:none}.theme-btn,.lang-btn,.menu-btn{width:40px;height:40px}}
 
-/* TRANSIÇÃO DE TEMA (classe aplicada pelo JS só durante a troca) */
+/* Transição de tema (classe aplicada pelo JS só durante a troca) */
 .theme-anim,.theme-anim *,.theme-anim *::before,.theme-anim *::after{transition:background-color .25s ease,color .25s ease,border-color .25s ease!important}
 
-/* ACESSIBILIDADE (reduz animações) */
+/* Acessibilidade (reduz animações) */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise,.prompt::after{animation:none}.btn,.link,.tiles li{transition:none}}
 </style>
 </head>
 <body>
 
-<!-- ICONES (sprite SVG reutilizado no site) -->
+<!-- Ícones (sprite SVG reutilizado no site) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
@@ -191,7 +191,7 @@ nav a:first-child{border-top:0}
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
 </svg>
 
-<!-- CABEÇALHO -->
+<!-- Cabeçalho -->
 <header id="topo">
 <div class="wrap">
 <a class="brand" href="#inicio"><b>&lt;/&gt;</b>Nilton Jhonas</a>
@@ -208,15 +208,15 @@ nav a:first-child{border-top:0}
 </div>
 </header>
 
-<!-- CONTEÚDO PRINCIPAL -->
+<!-- Conteúdo Principal -->
 <main id="inicio">
 
-<!-- SEÇÃO 1: HERO -->
+<!-- Seção 1: HERO -->
 <section class="hero">
 <div class="wrap">
 <div>
 <p class="status rise"><i></i><span data-i18n="status-text">Aberto a vagas e projetos freelance</span></p>
-<p class="prompt rise" style="--d:1"><span data-i18n="prompt">&gt; olá, eu sou</span></p>
+<p class="prompt rise" style="--d:1"><span data-i18n="prompt">&gt; Olá, eu sou</span></p>
 <h1 class="rise" style="--d:2">Nilton Jhonas</h1>
 <p class="role rise" style="--d:3"><span data-i18n="role">Desenvolvedor Full-Stack</span></p>
 <p class="lead rise" style="--d:4"><span data-i18n="lead">Soluções escaláveis e bem organizadas, do back-end ao front-end, com Java, Spring Boot e SQL.</span></p>
@@ -230,7 +230,7 @@ nav a:first-child{border-top:0}
 </div>
 </section>
 
-<!-- SEÇÃO 2: SOBRE -->
+<!-- Seção 2: SOBRE -->
 <section id="sobre" class="alt">
 <div class="wrap two">
 <div class="portrait"><img src="images/nilton.jpg" alt="Nilton Jhonas, de óculos e camisa polo azul-marinho, com os braços cruzados" data-i18n-alt="sobre-img-alt" loading="lazy"></div>
@@ -247,7 +247,7 @@ nav a:first-child{border-top:0}
 </div>
 </section>
 
-<!-- SEÇÃO 3: STACK -->
+<!-- Seção 3: STACK -->
 <section id="stack">
 <div class="wrap">
 <p class="k" data-i18n="stack-label">// Stacks</p>
@@ -288,7 +288,7 @@ nav a:first-child{border-top:0}
 </div>
 </section>
 
-<!-- SEÇÃO 4: PROJETO -->
+<!-- Seção 4: PROJETO -->
 <section id="projeto" class="alt">
 <div class="wrap">
 <p class="k" data-i18n="projeto-label">// Projetos</p>
@@ -320,7 +320,7 @@ nav a:first-child{border-top:0}
 </div>
 </section>
 
-<!-- SEÇÃO 5: FORMAÇÃO -->
+<!-- Seção 5: FORMAÇÃO -->
 <section id="formacao">
 <div class="wrap two">
 <div>
@@ -336,7 +336,7 @@ nav a:first-child{border-top:0}
 </div>
 </section>
 
-<!-- SEÇÃO 6: CONTATO -->
+<!-- Seção 6: CONTATO -->
 <section id="contato" class="alt">
 <div class="wrap">
 <p class="k" data-i18n="contato-label">// Contatos</p>
@@ -352,18 +352,18 @@ nav a:first-child{border-top:0}
 </section>
 </main>
 
-<!-- RODAPÉ -->
+<!-- Rodapé -->
 <footer>
 <div class="wrap"><span>© <span id="ano">2026</span> Nilton Jhonas</span><span data-i18n="footer-made">Feito com HTML, CSS e JavaScript</span></div>
 </footer>
 
-<!-- JAVASCRIPT -->
+<!-- JavaScript -->
 <script>
 document.getElementById("ano").textContent=new Date().getFullYear();
 var B="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
 document.querySelectorAll("img[data-i]").forEach(function(i){i.onerror=function(){i.closest(".logo").style.display="none"};i.src=B+i.dataset.i+".svg"});
 
-/* DICIONÁRIO i18n */
+/* Dicionário i18n */
 var I18N={
   pt:{
     "title":"Nilton Jhonas | Desenvolvedor Full-Stack",
@@ -374,7 +374,7 @@ var I18N={
     "nav-formacao":"Formação",
     "nav-contato":"Contato",
     "status-text":"Aberto a vagas e projetos freelance",
-    "prompt":"> olá, eu sou",
+    "prompt":"> Olá, eu sou",
     "role":"Desenvolvedor Full-Stack",
     "lead":"Soluções escaláveis e bem organizadas, do back-end ao front-end, com Java, Spring Boot e SQL.",
     "hero-wa":"Falar no WhatsApp",
@@ -513,7 +513,7 @@ var I18N={
   }
 };
 
-/* FUNÇÕES i18n */
+/* Funções i18n */
 var currentLang="pt";
 function t(key){
   var dict=I18N[currentLang]||I18N.pt;
@@ -545,7 +545,7 @@ function applyLang(lang){
     if(val!==undefined && val!==""){el.setAttribute("aria-label",val)}
   });
 
-  // Reconstruir hrefs do WhatsApp e mailto
+  // Reconstruir hrefs
   rebuildWhatsAppLinks();
   rebuildMailtoLinks();
 
@@ -555,13 +555,13 @@ function applyLang(lang){
     langBtn.textContent=lang==="pt"?"EN":"PT";
     langBtn.setAttribute("aria-label",lang==="pt"?t("lang-pt-label"):t("lang-en-label"));
   }
-  // Botão de tema (usa t() respeitando estado atual)
+  // Botão de tema
   var themeBtn=document.getElementById("theme-toggle");
   if(themeBtn){
     var theme=document.documentElement.getAttribute("data-theme")||"dark";
     themeBtn.setAttribute("aria-label",theme==="light"?t("theme-light-label"):t("theme-dark-label"));
   }
-  // Menu mobile (usa t() respeitando estado aberto/fechado)
+  // Menu mobile
   var menuBtn=document.querySelector(".menu-btn");
   var header=document.getElementById("topo");
   if(menuBtn && header){
@@ -595,14 +595,14 @@ function rebuildMailtoLinks(){
   });
 }
 
-/* IDIOMA INICIAL (síncrono, antes do paint) */
+/* Idioma inicial (síncrono, antes do paint) */
 (function(){
   var l="pt";
   try{var s=localStorage.getItem("idioma");if(s==="pt"||s==="en")l=s}catch(e){}
   applyLang(l);
 })();
 
-/* TOGGLE DE IDIOMA */
+/* Toggle de idioma */
 (function(){
 var langBtn=document.getElementById("lang-toggle");
 langBtn.addEventListener("click",function(){
@@ -612,7 +612,7 @@ langBtn.addEventListener("click",function(){
 });
 })();
 
-/* MENU MOBILE */
+/* Menu mobile */
 (function(){
 var h=document.getElementById("topo"),b=h.querySelector(".menu-btn");
 function set(o){
@@ -625,7 +625,7 @@ document.querySelectorAll("#menu a").forEach(function(a){a.addEventListener("cli
 document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
 })();
 
-/* TOGGLE DE TEMA */
+/* Toggle de tema */
 (function(){
 var root=document.documentElement,toggle=document.getElementById("theme-toggle"),meta=document.getElementById("meta-theme-color");
 var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
