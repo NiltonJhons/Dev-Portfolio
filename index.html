@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nilton Jhonas | Desenvolvedor Full-Stack</title>
+<title data-i18n="title">Nilton Jhonas | Desenvolvedor Full-Stack</title>
 <meta name="description" content="Portfólio de Nilton Jhonas, desenvolvedor Full-Stack com Java, Spring Boot e SQL. Veja a stack, o projeto e entre em contato.">
 <meta name="theme-color" content="#070E1D" id="meta-theme-color">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<!-- Script anti-flash: executa antes do CSS para evitar piscar de tema errado -->
+<!-- Script anti-flash: executa antes do CSS para evitar piscar de tema/idioma errado -->
 <script>
 (function(){
+  // Tema
   var t="dark";
   try{var s=localStorage.getItem("tema");if(s==="light"||s==="dark")t=s}catch(e){}
   document.documentElement.setAttribute("data-theme",t);
   var m=document.getElementById("meta-theme-color");
   if(m)m.content=t==="light"?"#F5F8FF":"#070E1D";
+
+  // Idioma
+  var l="pt";
+  try{var s=localStorage.getItem("idioma");if(s==="pt"||s==="en")l=s}catch(e){}
+  document.documentElement.setAttribute("lang",l==="en"?"en":"pt-BR");
 })();
 </script>
 <style>
@@ -71,12 +77,13 @@ header.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 header.open .menu-btn span:nth-child(2){opacity:0}
 header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-/* BOTÃO DE TEMA */
+/* BOTÕES DO HEADER (ações) */
 .hd-actions{display:flex;align-items:center;gap:12px}
-.theme-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--ink);cursor:pointer}
-.theme-btn:hover{border-color:var(--sky)}
+.theme-btn,.lang-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--ink);cursor:pointer}
+.theme-btn:hover,.lang-btn:hover{border-color:var(--sky)}
 [data-theme="dark"] #theme-toggle .ico:last-child,
 [data-theme="light"] #theme-toggle .ico:first-child{display:none}
+.lang-btn{font:500 .85rem var(--mono)}
 
 /* SEÇÃO 1: HERO */
 .hero{position:relative;padding:72px 0 96px;overflow:hidden}
@@ -155,12 +162,14 @@ header.open nav{display:flex}
 nav a{padding:14px 0;border-top:1px solid var(--line);color:var(--ink)}
 nav a:first-child{border-top:0}
 .hd-wa{display:none}
+.hd-actions{gap:8px}
 .row .btn{flex:1 1 100%;justify-content:center}
 .links{grid-template-columns:1fr 1fr}
 .portrait{max-width:300px}
 .card{padding:20px}
 }
 @media (max-width:420px){.links{grid-template-columns:1fr}}
+@media (max-width:380px){.brand{font-size:1rem}.brand b{display:none}.theme-btn,.lang-btn,.menu-btn{width:40px;height:40px}}
 
 /* TRANSIÇÃO DE TEMA (classe aplicada pelo JS só durante a troca) */
 .theme-anim,.theme-anim *,.theme-anim *::before,.theme-anim *::after{transition:background-color .25s ease,color .25s ease,border-color .25s ease!important}
@@ -185,10 +194,11 @@ nav a:first-child{border-top:0}
 <header id="topo">
 <div class="wrap">
 <a class="brand" href="#inicio"><b>&lt;/&gt;</b>Nilton Jhonas</a>
-<nav id="menu" aria-label="Principal"><a href="#sobre">Sobre</a><a href="#stack">Stack</a><a href="#projeto">Projeto</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav>
+<nav id="menu" aria-label="Principal"><a href="#sobre" data-i18n="nav-sobre">Sobre</a><a href="#stack" data-i18n="nav-stack">Stack</a><a href="#projeto" data-i18n="nav-projeto">Projeto</a><a href="#formacao" data-i18n="nav-formacao">Formação</a><a href="#contato" data-i18n="nav-contato">Contato</a></nav>
 <div class="hd-actions">
 <a class="btn hd-wa" data-msg="Olá, Nilton! Vi seu portfólio e gostaria de conversar." href="https://wa.me/5584981814925"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
-<button type="button" id="theme-toggle" class="theme-btn" aria-label="Ativar modo claro" title="Alternar tema">
+<button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch to English">EN</button>
+<button type="button" id="theme-toggle" class="theme-btn" aria-label="Ativar modo claro">
 <svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>
 <svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>
 </button>
@@ -204,33 +214,33 @@ nav a:first-child{border-top:0}
 <section class="hero">
 <div class="wrap">
 <div>
-<p class="status rise"><i></i>Aberto a vagas e projetos freelance</p>
-<p class="prompt rise" style="--d:1">&gt; olá, eu sou</p>
+<p class="status rise"><i></i><span data-i18n="status-text">Aberto a vagas e projetos freelance</span></p>
+<p class="prompt rise" style="--d:1"><span data-i18n="prompt">&gt; olá, eu sou</span></p>
 <h1 class="rise" style="--d:2">Nilton Jhonas</h1>
-<p class="role rise" style="--d:3">Desenvolvedor Full-Stack</p>
-<p class="lead rise" style="--d:4">Soluções escaláveis e bem organizadas, do back-end ao front-end, com Java, Spring Boot e SQL.</p>
+<p class="role rise" style="--d:3"><span data-i18n="role">Desenvolvedor Full-Stack</span></p>
+<p class="lead rise" style="--d:4"><span data-i18n="lead">Soluções escaláveis e bem organizadas, do back-end ao front-end, com Java, Spring Boot e SQL.</span></p>
 <div class="row rise" style="--d:5">
-<a class="btn" data-msg="Olá, Nilton! Vi seu portfólio e gostaria de conversar sobre uma oportunidade." href="https://wa.me/5584981814925"><svg class="ico"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
-<a class="btn ghost" href="https://github.com/NiltonJhons" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a>
-<a class="btn ghost" href="https://www.linkedin.com/in/nilton-jhonas" target="_blank" rel="noopener"><svg class="ico"><use href="#i-in"/></svg>LinkedIn</a>
+<a class="btn" data-msg="Olá, Nilton! Vi seu portfólio e gostaria de conversar sobre uma oportunidade." href="https://wa.me/5584981814925"><svg class="ico"><use href="#i-wa"/></svg><span data-i18n="hero-wa">Falar no WhatsApp</span></a>
+<a class="btn ghost" href="https://github.com/NiltonJhons" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg><span data-i18n="hero-github">GitHub</span></a>
+<a class="btn ghost" href="https://www.linkedin.com/in/nilton-jhonas" target="_blank" rel="noopener"><svg class="ico"><use href="#i-in"/></svg><span data-i18n="hero-linkedin">LinkedIn</span></a>
 </div>
 </div>
-<div class="code rise" style="--d:3"><img src="images/codigo.png" alt="Linhas de código em um monitor"><p class="chip"><span>$</span> Java · Spring Boot · SQL · Docker</p></div>
+<div class="code rise" style="--d:3"><img src="images/codigo.png" alt="Linhas de código em um monitor" data-i18n-alt="hero-img-alt"><p class="chip"><span>$</span> <span data-i18n="chip-tech">Java · Spring Boot · SQL · Docker</span></p></div>
 </div>
 </section>
 
 <!-- SEÇÃO 2: SOBRE -->
 <section id="sobre" class="alt">
 <div class="wrap two">
-<div class="portrait"><img src="images/nilton.jpg" alt="Nilton Jhonas, de óculos e camisa polo azul-marinho, com os braços cruzados" loading="lazy"></div>
+<div class="portrait"><img src="images/nilton.jpg" alt="Nilton Jhonas, de óculos e camisa polo azul-marinho, com os braços cruzados" data-i18n-alt="sobre-img-alt" loading="lazy"></div>
 <div>
-<h2>Sobre mim</h2>
-<p>Desenvolvedor Full-Stack com experiência prática no desenvolvimento, manutenção e evolução de aplicações corporativas em ambientes complexos. Atua com foco em soluções escaláveis, organizadas e alinhadas a padrões de engenharia de software.</p>
-<p class="muted">Tem facilidade para compreender arquiteturas existentes, identificar pontos de melhoria e propor soluções técnicas consistentes. Totalmente comprometido com evolução profissional.</p>
+<h2 data-i18n="sobre-title">Sobre mim</h2>
+<p data-i18n="sobre-p1">Desenvolvedor Full-Stack com experiência prática no desenvolvimento, manutenção e evolução de aplicações corporativas em ambientes complexos. Atua com foco em soluções escaláveis, organizadas e alinhadas a padrões de engenharia de software.</p>
+<p class="muted" data-i18n="sobre-p2">Tem facilidade para compreender arquiteturas existentes, identificar pontos de melhoria e propor soluções técnicas consistentes. Totalmente comprometido com evolução profissional.</p>
 <ul class="points">
-<li><b>APIs e integrações</b><span>Construção e consumo de APIs, integração entre sistemas e regras de negócio.</span></li>
-<li><b>Código em produção</b><span>Manutenção de sistemas legados e evolução contínua de código.</span></li>
-<li><b>Qualidade</b><span>Versionamento, testes, padronização e boas práticas para manter as aplicações estáveis.</span></li>
+<li><b data-i18n="sobre-item1-title">APIs e integrações</b><span data-i18n="sobre-item1-desc">Construção e consumo de APIs, integração entre sistemas e regras de negócio.</span></li>
+<li><b data-i18n="sobre-item2-title">Código em produção</b><span data-i18n="sobre-item2-desc">Manutenção de sistemas legados e evolução contínua de código.</span></li>
+<li><b data-i18n="sobre-item3-title">Qualidade</b><span data-i18n="sobre-item3-desc">Versionamento, testes, padronização e boas práticas para manter as aplicações estáveis.</span></li>
 </ul>
 </div>
 </div>
@@ -239,12 +249,12 @@ nav a:first-child{border-top:0}
 <!-- SEÇÃO 3: STACK -->
 <section id="stack">
 <div class="wrap">
-<p class="k">// Stacks</p>
-<h2>Tecnologias</h2>
-<p class="muted">As ferramentas que uso no dia a dia.</p>
+<p class="k" data-i18n="stack-label">// Stacks</p>
+<h2 data-i18n="stack-title">Tecnologias</h2>
+<p class="muted" data-i18n="stack-desc">As ferramentas que uso no dia a dia.</p>
 
 <!-- Linguagens -->
-<div class="grp"><h3>Linguagens</h3><ul class="tiles">
+<div class="grp"><h3 data-i18n="stack-lang">Linguagens</h3><ul class="tiles">
 <li><span class="logo"><img data-i="java/java-original" alt=""></span>Java</li>
 <li><span class="logo"><img data-i="python/python-original" alt=""></span>Python</li>
 <li><span class="logo"><img data-i="javascript/javascript-original" alt=""></span>JavaScript</li>
@@ -252,25 +262,25 @@ nav a:first-child{border-top:0}
 <li><span class="logo"><img data-i="css3/css3-original" alt=""></span>CSS</li></ul></div>
 
 <!-- Frameworks -->
-<div class="grp"><h3>Frameworks</h3><ul class="tiles">
+<div class="grp"><h3 data-i18n="stack-frameworks">Frameworks</h3><ul class="tiles">
 <li><span class="logo"><img data-i="spring/spring-original" alt=""></span>Spring Boot</li>
 <li><span class="logo"><img data-i="spring/spring-original" alt=""></span>Spring Framework</li></ul></div>
 
 <!-- Bancos de dados -->
-<div class="grp"><h3>Bancos de dados</h3><ul class="tiles">
+<div class="grp"><h3 data-i18n="stack-db">Bancos de dados</h3><ul class="tiles">
 <li><span class="logo"><img data-i="microsoftsqlserver/microsoftsqlserver-plain" alt=""></span>SQL Server</li>
 <li><span class="logo"><img data-i="mysql/mysql-original" alt=""></span>MySQL</li>
 <li><span class="logo"><img data-i="postgresql/postgresql-original" alt=""></span>PostgreSQL</li></ul></div>
 
 <!-- Versionamento e containers -->
-<div class="grp"><h3>Versionamento e containers</h3><ul class="tiles">
+<div class="grp"><h3 data-i18n="stack-vc">Versionamento e containers</h3><ul class="tiles">
 <li><span class="logo"><img data-i="git/git-original" alt=""></span>Git</li>
 <li><span class="logo"><img data-i="github/github-original" alt=""></span>GitHub</li>
 <li><span class="logo"><img data-i="bitbucket/bitbucket-original" alt=""></span>Bitbucket</li>
 <li><span class="logo"><img data-i="docker/docker-original" alt=""></span>Docker</li></ul></div>
 
 <!-- Editores e IDEs -->
-<div class="grp"><h3>Editores e IDEs</h3><ul class="tiles">
+<div class="grp"><h3 data-i18n="stack-ides">Editores e IDEs</h3><ul class="tiles">
 <li><span class="logo"><img data-i="intellij/intellij-original" alt=""></span>IntelliJ IDEA</li>
 <li><span class="logo"><img data-i="eclipse/eclipse-original" alt=""></span>Eclipse</li>
 <li><span class="logo"><img data-i="vscode/vscode-original" alt=""></span>VS Code</li></ul></div>
@@ -280,17 +290,17 @@ nav a:first-child{border-top:0}
 <!-- SEÇÃO 4: PROJETO -->
 <section id="projeto" class="alt">
 <div class="wrap">
-<p class="k">// Projetos</p>
-<h2>Projeto em destaque</h2>
+<p class="k" data-i18n="projeto-label">// Projetos</p>
+<h2 data-i18n="projeto-title">Projeto em destaque</h2>
 <div class="card two">
-<div class="shot"><img src="images/projetoSiteFisioterapia.png" alt="Captura de tela do site RaphaelyLourenaFisioterapia" loading="lazy"></div>
+<div class="shot"><img src="images/projetoSiteFisioterapia.png" alt="Captura de tela do site RaphaelyLourenaFisioterapia" data-i18n-alt="projeto-img-alt" loading="lazy"></div>
 <div>
-<h3 style="font-size:1.5rem;margin-bottom:12px">Raphaely Lourena | Fisioterapia</h3>
-<p class="muted">Site responsivo com visual moderno, menu mobile e botões de WhatsApp com mensagem pronta para cada contexto, pensado para levar o visitante ao agendamento.</p>
+<h3 style="font-size:1.5rem;margin-bottom:12px"><span data-i18n="projeto-name">Raphaely Lourena | Fisioterapia</span></h3>
+<p class="muted" data-i18n="projeto-desc">Site responsivo com visual moderno, menu mobile e botões de WhatsApp com mensagem pronta para cada contexto, pensado para levar o visitante ao agendamento.</p>
 <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
 <div class="row">
-<a class="btn" href="https://niltonjhons.github.io/Site-RaphaelyBemEstar/" target="_blank" rel="noopener">Ver site</a>
-<a class="btn ghost" href="https://github.com/NiltonJhons/Site-RaphaelyBemEstar" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg>Código</a>
+<a class="btn" href="https://niltonjhons.github.io/Site-RaphaelyBemEstar/" target="_blank" rel="noopener" data-i18n="projeto-ver">Ver site</a>
+<a class="btn ghost" href="https://github.com/NiltonJhons/Site-RaphaelyBemEstar" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg><span data-i18n="projeto-codigo">Código</span></a>
 </div>
 </div>
 </div>
@@ -301,29 +311,29 @@ nav a:first-child{border-top:0}
 <section id="formacao">
 <div class="wrap two">
 <div>
-<p class="k">// Formações</p>
-<h2>Formação</h2>
-<h3 style="font-size:1.35rem">Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+<p class="k" data-i18n="formacao-label">// Formações</p>
+<h2 data-i18n="formacao-title">Formação</h2>
+<h3 style="font-size:1.35rem" data-i18n="formacao-course">Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
 <dl class="info">
-<dt>Instituição</dt><dd>UNOPAR | Universidade Pitágoras Unopar Anhanguera</dd>
-<dt>Conclusão</dt><dd>Dezembro de 2025, com colação de grau em 9 de janeiro de 2026</dd>
+<dt data-i18n="formacao-inst-label">Instituição</dt><dd>UNOPAR | Universidade Pitágoras Unopar Anhanguera</dd>
+<dt data-i18n="formacao-end-label">Conclusão</dt><dd data-i18n="formacao-end-date">Dezembro de 2025, com colação de grau em 9 de janeiro de 2026</dd>
 </dl>
 </div>
-<a class="diploma" href="images/diploma.jpg" target="_blank" rel="noopener" aria-label="Abrir o diploma em tamanho maior"><img src="images/diploma.jpg" alt="Diploma de Tecnólogo em Análise e Desenvolvimento de Sistemas" loading="lazy"></a>
+<a class="diploma" href="images/diploma.jpg" target="_blank" rel="noopener" aria-label="Abrir o diploma em tamanho maior" data-i18n-aria="diploma-aria"><img src="images/diploma.jpg" alt="Diploma de Tecnólogo em Análise e Desenvolvimento de Sistemas" data-i18n-alt="diploma-img-alt" loading="lazy"></a>
 </div>
 </section>
 
 <!-- SEÇÃO 6: CONTATO -->
 <section id="contato" class="alt">
 <div class="wrap">
-<p class="k">// Contatos</p>
-<h2>Vamos conversar?</h2>
-<p class="muted" style="max-width:56ch">Estou aberto a vagas e a projetos freelance. Escolha o canal que preferir.</p>
+<p class="k" data-i18n="contato-label">// Contatos</p>
+<h2 data-i18n="contato-title">Vamos conversar?</h2>
+<p class="muted" style="max-width:56ch" data-i18n="contato-desc">Estou aberto a vagas e a projetos freelance. Escolha o canal que preferir.</p>
 <div class="links">
-<a class="link" data-msg="Olá, Nilton! Vi seu portfólio e gostaria de conversar sobre uma oportunidade." href="https://wa.me/5584981814925"><svg class="ico"><use href="#i-wa"/></svg><b>WhatsApp</b><span>(84) 98181-4925</span></a>
-<a class="link" href="mailto:niltonnjhonas@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio"><svg class="ico"><use href="#i-mail"/></svg><b>E-mail</b><span>niltonnjhonas@gmail.com</span></a>
-<a class="link" href="https://www.linkedin.com/in/nilton-jhonas" target="_blank" rel="noopener"><svg class="ico"><use href="#i-in"/></svg><b>LinkedIn</b><span>/in/nilton-jhonas</span></a>
-<a class="link" href="https://github.com/NiltonJhons" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg><b>GitHub</b><span>@NiltonJhons</span></a>
+<a class="link" data-msg="Olá, Nilton! Vi seu portfólio e gostaria de conversar sobre uma oportunidade." href="https://wa.me/5584981814925"><svg class="ico"><use href="#i-wa"/></svg><b data-i18n="contato-wa">WhatsApp</b><span>(84) 98181-4925</span></a>
+<a class="link" href="mailto:niltonnjhonas@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio"><svg class="ico"><use href="#i-mail"/></svg><b data-i18n="contato-email">E-mail</b><span>niltonnjhonas@gmail.com</span></a>
+<a class="link" href="https://www.linkedin.com/in/nilton-jhonas" target="_blank" rel="noopener"><svg class="ico"><use href="#i-in"/></svg><b data-i18n="contato-linkedin">LinkedIn</b><span>/in/nilton-jhonas</span></a>
+<a class="link" href="https://github.com/NiltonJhons" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gh"/></svg><b data-i18n="contato-github">GitHub</b><span>@NiltonJhons</span></a>
 </div>
 </div>
 </section>
@@ -331,20 +341,266 @@ nav a:first-child{border-top:0}
 
 <!-- RODAPÉ -->
 <footer>
-<div class="wrap"><span>© <span id="ano">2026</span> Nilton Jhonas</span><span>Feito com HTML, CSS e JavaScript</span></div>
+<div class="wrap"><span>© <span id="ano">2026</span> Nilton Jhonas</span><span data-i18n="footer-made">Feito com HTML, CSS e JavaScript</span></div>
 </footer>
 
 <!-- JAVASCRIPT -->
 <script>
 document.getElementById("ano").textContent=new Date().getFullYear();
-document.querySelectorAll("[data-msg]").forEach(function(a){a.href="https://wa.me/5584981814925?text="+encodeURIComponent(a.dataset.msg);a.target="_blank";a.rel="noopener"});
 var B="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
 document.querySelectorAll("img[data-i]").forEach(function(i){i.onerror=function(){i.closest(".logo").style.display="none"};i.src=B+i.dataset.i+".svg"});
+
+/* DICIONÁRIO i18n */
+var I18N={
+  pt:{
+    "title":"Nilton Jhonas | Desenvolvedor Full-Stack",
+    "meta-desc":"Portfólio de Nilton Jhonas, desenvolvedor Full-Stack com Java, Spring Boot e SQL. Veja a stack, o projeto e entre em contato.",
+    "nav-sobre":"Sobre",
+    "nav-stack":"Stack",
+    "nav-projeto":"Projeto",
+    "nav-formacao":"Formação",
+    "nav-contato":"Contato",
+    "status-text":"Aberto a vagas e projetos freelance",
+    "prompt":"> olá, eu sou",
+    "role":"Desenvolvedor Full-Stack",
+    "lead":"Soluções escaláveis e bem organizadas, do back-end ao front-end, com Java, Spring Boot e SQL.",
+    "hero-wa":"Falar no WhatsApp",
+    "hero-github":"GitHub",
+    "hero-linkedin":"LinkedIn",
+    "chip-tech":"Java · Spring Boot · SQL · Docker",
+    "sobre-title":"Sobre mim",
+    "sobre-p1":"Desenvolvedor Full-Stack com experiência prática no desenvolvimento, manutenção e evolução de aplicações corporativas em ambientes complexos. Atua com foco em soluções escaláveis, organizadas e alinhadas a padrões de engenharia de software.",
+    "sobre-p2":"Tem facilidade para compreender arquiteturas existentes, identificar pontos de melhoria e propor soluções técnicas consistentes. Totalmente comprometido com evolução profissional.",
+    "sobre-item1-title":"APIs e integrações",
+    "sobre-item1-desc":"Construção e consumo de APIs, integração entre sistemas e regras de negócio.",
+    "sobre-item2-title":"Código em produção",
+    "sobre-item2-desc":"Manutenção de sistemas legados e evolução contínua de código.",
+    "sobre-item3-title":"Qualidade",
+    "sobre-item3-desc":"Versionamento, testes, padronização e boas práticas para manter as aplicações estáveis.",
+    "stack-label":"// Stacks",
+    "stack-title":"Tecnologias",
+    "stack-desc":"As ferramentas que uso no dia a dia.",
+    "stack-lang":"Linguagens",
+    "stack-frameworks":"Frameworks",
+    "stack-db":"Bancos de dados",
+    "stack-vc":"Versionamento e containers",
+    "stack-ides":"Editores e IDEs",
+    "projeto-label":"// Projetos",
+    "projeto-title":"Projeto em destaque",
+    "projeto-img-alt":"Captura de tela do site Raphaely Lourena Fisioterapia",
+    "projeto-name":"Raphaely Lourena | Fisioterapia",
+    "projeto-desc":"Site responsivo com visual moderno, menu mobile e botões de WhatsApp com mensagem pronta para cada contexto, pensado para levar o visitante ao agendamento.",
+    "projeto-ver":"Ver site",
+    "projeto-codigo":"Código",
+    "formacao-label":"// Formações",
+    "formacao-title":"Formação",
+    "formacao-course":"Tecnólogo em Análise e Desenvolvimento de Sistemas",
+    "formacao-inst-label":"Instituição",
+    "formacao-end-label":"Conclusão",
+    "formacao-end-date":"Dezembro de 2025, com colação de grau em 9 de janeiro de 2026",
+    "diploma-aria":"Abrir o diploma em tamanho maior",
+    "diploma-img-alt":"Diploma de Tecnólogo em Análise e Desenvolvimento de Sistemas",
+    "contato-label":"// Contatos",
+    "contato-title":"Vamos conversar?",
+    "contato-desc":"Estou aberto a vagas e a projetos freelance. Escolha o canal que preferir.",
+    "contato-wa":"WhatsApp",
+    "contato-email":"E-mail",
+    "contato-linkedin":"LinkedIn",
+    "contato-github":"GitHub",
+    "footer-made":"Feito com HTML, CSS e JavaScript",
+    "menu-open-label":"Fechar menu",
+    "menu-close-label":"Abrir menu",
+    "menu-aria-label":"Principal",
+    "theme-light-label":"Ativar modo escuro",
+    "theme-dark-label":"Ativar modo claro",
+    "lang-pt-label":"Switch to English",
+    "lang-en-label":"Mudar para português",
+    "wa-msg-hero":"Olá, Nilton! Vi seu portfólio e gostaria de conversar sobre uma oportunidade.",
+    "wa-msg-header":"Olá, Nilton! Vi seu portfólio e gostaria de conversar.",
+    "wa-msg-contato":"Olá, Nilton! Vi seu portfólio e gostaria de conversar sobre uma oportunidade.",
+    "mailto-subject":"Contato pelo portfólio",
+    "sobre-img-alt":"Nilton Jhonas, de óculos e camisa polo azul-marinho, com os braços cruzados",
+    "hero-img-alt":"Linhas de código em um monitor"
+  },
+  en:{
+    "title":"Nilton Jhonas | Full-Stack Developer",
+    "meta-desc":"Portfolio of Nilton Jhonas, Full-Stack Developer with Java, Spring Boot and SQL. See the stack, the project and get in touch.",
+    "nav-sobre":"About",
+    "nav-stack":"Stack",
+    "nav-projeto":"Project",
+    "nav-formacao":"Education",
+    "nav-contato":"Contact",
+    "status-text":"Open to job opportunities and freelance projects",
+    "prompt":"> Hello, I'm",
+    "role":"Full-Stack Developer",
+    "lead":"Scalable, well-structured solutions from back-end to front-end, with Java, Spring Boot and SQL.",
+    "hero-wa":"Talk on WhatsApp",
+    "hero-github":"GitHub",
+    "hero-linkedin":"LinkedIn",
+    "chip-tech":"Java · Spring Boot · SQL · Docker",
+    "sobre-title":"About me",
+    "sobre-p1":"Full-Stack Developer with hands-on experience developing, maintaining and evolving enterprise applications in complex environments. Focused on scalable, well-organized solutions aligned with software engineering standards.",
+    "sobre-p2":"Quick to understand existing architectures, identify areas for improvement and propose sound technical solutions. Fully committed to professional growth.",
+    "sobre-item1-title":"APIs & integrations",
+    "sobre-item1-desc":"Building and consuming APIs, system integration and business rules.",
+    "sobre-item2-title":"Production code",
+    "sobre-item2-desc":"Maintaining legacy systems and continuously evolving the codebase.",
+    "sobre-item3-title":"Quality",
+    "sobre-item3-desc":"Version control, testing, coding standards and best practices to keep applications stable.",
+    "stack-label":"// Stacks",
+    "stack-title":"Technologies",
+    "stack-desc":"The tools I use daily.",
+    "stack-lang":"Languages",
+    "stack-frameworks":"Frameworks",
+    "stack-db":"Databases",
+    "stack-vc":"Version control and containers",
+    "stack-ides":"Editors and IDEs",
+    "projeto-label":"// Projects",
+    "projeto-title":"Featured project",
+    "projeto-img-alt":"Screenshot of Raphaely Lourena Physiotherapy website",
+    "projeto-name":"Raphaely Lourena | Physiotherapy",
+    "projeto-desc":"Responsive website with a modern look, a mobile menu and WhatsApp buttons with a ready-made message for each context, designed to lead visitors to book an appointment.",
+    "projeto-ver":"View site",
+    "projeto-codigo":"Code",
+    "formacao-label":"// Education",
+    "formacao-title":"Education",
+    "formacao-course":"Associate Degree in Systems Analysis and Development",
+    "formacao-inst-label":"Institution",
+    "formacao-end-label":"Completed",
+    "formacao-end-date":"December 2025, with graduation ceremony on January 9, 2026",
+    "diploma-aria":"Open diploma in larger size",
+    "diploma-img-alt":"Diploma: Associate Degree in Systems Analysis and Development",
+    "contato-label":"// Contact",
+    "contato-title":"Let's talk!",
+    "contato-desc":"I'm open to job opportunities and freelance projects. Pick whichever channel you prefer.",
+    "contato-wa":"WhatsApp",
+    "contato-email":"Email",
+    "contato-linkedin":"LinkedIn",
+    "contato-github":"GitHub",
+    "footer-made":"Built with HTML, CSS and JavaScript",
+    "menu-open-label":"Close menu",
+    "menu-close-label":"Open menu",
+    "menu-aria-label":"Main",
+    "theme-light-label":"Enable dark mode",
+    "theme-dark-label":"Enable light mode",
+    "lang-pt-label":"Switch to English",
+    "lang-en-label":"Mudar para português",
+    "wa-msg-hero":"Hi, Nilton! I saw your portfolio and would like to talk about an opportunity.",
+    "wa-msg-header":"Hi, Nilton! I saw your portfolio and would like to chat.",
+    "wa-msg-contato":"Hi, Nilton! I saw your portfolio and would like to talk about an opportunity.",
+    "mailto-subject":"Portfolio contact",
+    "sobre-img-alt":"Nilton Jhonas wearing glasses and a navy polo shirt, arms crossed",
+    "hero-img-alt":"Lines of code on a monitor"
+  }
+};
+
+/* FUNÇÕES i18n */
+var currentLang="pt";
+function t(key){
+  var dict=I18N[currentLang]||I18N.pt;
+  return dict[key]!==undefined?dict[key]:I18N.pt[key]||"";
+}
+function applyLang(lang){
+  currentLang=lang;
+  document.documentElement.setAttribute("lang",lang==="en"?"en":"pt-BR");
+  document.title=t("title");
+  var meta=document.querySelector('meta[name="description"]');
+  if(meta)meta.setAttribute("content",t("meta-desc"));
+
+  // Textos com data-i18n
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var key=el.getAttribute("data-i18n");
+    var val=t(key);
+    if(val!==undefined && val!==""){el.textContent=val}
+  });
+  // Atributos alt
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+    var key=el.getAttribute("data-i18n-alt");
+    var val=t(key);
+    if(val!==undefined && val!==""){el.setAttribute("alt",val)}
+  });
+  // Atributos aria-label
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+    var key=el.getAttribute("data-i18n-aria");
+    var val=t(key);
+    if(val!==undefined && val!==""){el.setAttribute("aria-label",val)}
+  });
+
+  // Reconstruir hrefs do WhatsApp e mailto
+  rebuildWhatsAppLinks();
+  rebuildMailtoLinks();
+
+  // Botão de idioma
+  var langBtn=document.getElementById("lang-toggle");
+  if(langBtn){
+    langBtn.textContent=lang==="pt"?"EN":"PT";
+    langBtn.setAttribute("aria-label",lang==="pt"?t("lang-pt-label"):t("lang-en-label"));
+  }
+  // Botão de tema (usa t() respeitando estado atual)
+  var themeBtn=document.getElementById("theme-toggle");
+  if(themeBtn){
+    var theme=document.documentElement.getAttribute("data-theme")||"dark";
+    themeBtn.setAttribute("aria-label",theme==="light"?t("theme-light-label"):t("theme-dark-label"));
+  }
+  // Menu mobile (usa t() respeitando estado aberto/fechado)
+  var menuBtn=document.querySelector(".menu-btn");
+  var header=document.getElementById("topo");
+  if(menuBtn && header){
+    var isOpen=header.classList.contains("open");
+    menuBtn.setAttribute("aria-label",isOpen?t("menu-open-label"):t("menu-close-label"));
+  }
+  var nav=document.getElementById("menu");
+  if(nav)nav.setAttribute("aria-label",t("menu-aria-label"));
+}
+
+function rebuildWhatsAppLinks(){
+  document.querySelectorAll("[data-msg]").forEach(function(a){
+    var key=a.getAttribute("data-msg-key");
+    if(!key){
+      // definir chave baseada no contexto se não tiver
+      if(a.closest(".hero"))key="wa-msg-hero";
+      else if(a.closest("header"))key="wa-msg-header";
+      else key="wa-msg-contato";
+      a.setAttribute("data-msg-key",key);
+    }
+    var msg=t(key);
+    a.href="https://wa.me/5584981814925?text="+encodeURIComponent(msg);
+    a.target="_blank";a.rel="noopener";
+  });
+}
+function rebuildMailtoLinks(){
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+    var base="mailto:niltonnjhonas@gmail.com";
+    var subject=t("mailto-subject");
+    a.href=base+"?subject="+encodeURIComponent(subject);
+  });
+}
+
+/* IDIOMA INICIAL (síncrono, antes do paint) */
+(function(){
+  var l="pt";
+  try{var s=localStorage.getItem("idioma");if(s==="pt"||s==="en")l=s}catch(e){}
+  applyLang(l);
+})();
+
+/* TOGGLE DE IDIOMA */
+(function(){
+var langBtn=document.getElementById("lang-toggle");
+langBtn.addEventListener("click",function(){
+  var next=currentLang==="pt"?"en":"pt";
+  applyLang(next);
+  try{localStorage.setItem("idioma",next)}catch(e){}
+});
+})();
 
 /* MENU MOBILE */
 (function(){
 var h=document.getElementById("topo"),b=h.querySelector(".menu-btn");
-function set(o){h.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")}
+function set(o){
+  h.classList.toggle("open",o);
+  b.setAttribute("aria-expanded",o);
+  b.setAttribute("aria-label",o?t("menu-open-label"):t("menu-close-label"));
+}
 b.addEventListener("click",function(){set(!h.classList.contains("open"))});
 document.querySelectorAll("#menu a").forEach(function(a){a.addEventListener("click",function(){set(false)})});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
@@ -354,15 +610,15 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)})
 (function(){
 var root=document.documentElement,toggle=document.getElementById("theme-toggle"),meta=document.getElementById("meta-theme-color");
 var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-function sync(t){
-  if(meta)meta.content=t==="light"?"#F5F8FF":"#070E1D";
-  toggle.setAttribute("aria-label",t==="light"?"Ativar modo escuro":"Ativar modo claro");
+function sync(th){
+  if(meta)meta.content=th==="light"?"#F5F8FF":"#070E1D";
+  toggle.setAttribute("aria-label",th==="light"?t("theme-light-label"):t("theme-dark-label"));
 }
-function apply(t){
+function apply(th){
   if(!reduce){root.classList.add("theme-anim");setTimeout(function(){root.classList.remove("theme-anim")},300)}
-  root.setAttribute("data-theme",t);
-  try{localStorage.setItem("tema",t)}catch(e){}
-  sync(t);
+  root.setAttribute("data-theme",th);
+  try{localStorage.setItem("tema",th)}catch(e){}
+  sync(th);
 }
 toggle.addEventListener("click",function(){apply(root.getAttribute("data-theme")==="light"?"dark":"light")});
 sync(root.getAttribute("data-theme")||"dark");
